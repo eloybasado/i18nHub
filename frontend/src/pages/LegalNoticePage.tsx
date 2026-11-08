@@ -11,7 +11,7 @@ export function LegalNoticePage() {
         <div className="mt-7 space-y-6 text-sm leading-relaxed text-zinc-700 md:text-base">
           <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">Responsable</h2><p className="mt-2">i18nHub es un proyecto académico independiente operado por Eloy Paredes Muñiz desde España.</p></section>
           <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">Estado del servicio</h2><p className="mt-2">La web mantiene una landing y una demo local como muestra del proyecto. El SaaS está archivado y no se ofrece como servicio activo.</p></section>
-          <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">Contacto</h2><p className="mt-2">Para cuestiones generales o legales, escribe a <a className="font-medium text-zinc-900 underline" href="mailto:support@byndleapp.com">support@byndleapp.com</a>.</p></section>
+          <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">Contacto</h2><p className="mt-2">Para cuestiones generales o legales, escribe a <a className="font-medium text-zinc-900 underline" href="mailto:eloy@madeinwalls.com">eloy@madeinwalls.com</a>.</p></section>
         </div>
       </div></section>
     </main>

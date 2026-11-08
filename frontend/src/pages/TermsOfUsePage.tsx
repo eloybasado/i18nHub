@@ -13,7 +13,7 @@ export function TermsOfUsePage() {
           <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">2. Demo</h2><p className="mt-2">La demo se ofrece únicamente con fines informativos y de demostración. Procesa los archivos de forma local en tu navegador; revisa cualquier resultado antes de usarlo en producción y no introduzcas información sensible.</p></section>
           <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">3. Disponibilidad</h2><p className="mt-2">La landing y la demo pueden cambiar, interrumpirse o retirarse sin previo aviso. No garantizamos su disponibilidad continua ni resultados concretos.</p></section>
           <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">4. Propiedad intelectual</h2><p className="mt-2">El código de i18nHub se distribuye bajo licencia GPL-3.0. La marca, diseño y contenido de la web pertenecen a sus respectivos titulares.</p></section>
-          <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">5. Contacto y cambios</h2><p className="mt-2">Para cuestiones sobre este proyecto, escribe a <a className="font-medium text-zinc-900 underline" href="mailto:support@byndleapp.com">support@byndleapp.com</a>. Estos términos podrán actualizarse si cambia el estado del proyecto.</p></section>
+          <section><h2 className="text-base font-bold text-zinc-900 md:text-lg">5. Contacto y cambios</h2><p className="mt-2">Para cuestiones sobre este proyecto, escribe a <a className="font-medium text-zinc-900 underline" href="mailto:eloy@madeinwalls.com">eloy@madeinwalls.com</a>. Estos términos podrán actualizarse si cambia el estado del proyecto.</p></section>
         </div>
       </div></section>
     </main>
