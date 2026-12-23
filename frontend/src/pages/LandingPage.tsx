@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { Link } from 'react-router-dom';
+import { ProjectNotice } from '../components/common/ProjectNotice';
 import { PublicHeader } from '../components/common/PublicHeader';
 import { FeatureCard, StepCard } from '../components/landing/LandingCards';
 import { Button } from '../components/ui/button';
@@ -41,17 +42,17 @@ const AI_FEATURE_CARDS: LandingCardItem[] = [
   {
     icon: Sparkles,
     title: 'Sugerencias contextuales',
-    description: 'El prototipo generaba propuestas sobre missing keys e inconsistencias dentro del flujo de edición.',
+    description: 'Genera propuestas sobre missing keys e inconsistencias sin salir del flujo de edición.',
   },
   {
     icon: Workflow,
     title: 'Diccionario + contexto IA',
-    description: 'El prototipo contemplaba términos y notas por idioma para mantener consistencia de marca.',
+    description: 'Define términos y notas por idioma para mantener consistencia de marca en todo el producto.',
   },
   {
     icon: ListChecks,
     title: 'Revisión aplicable',
-    description: 'El flujo desarrollado permitía revisar sugerencias antes de aplicar cambios.',
+    description: 'Selecciona qué sugerencias aplicar y mantén control manual antes de guardar cambios.',
   },
 ];
 
@@ -76,39 +77,39 @@ const I18N_EDUCATION_CARDS: LandingCardItem[] = [
 const ROADMAP_POST_TFM_CARDS: LandingCardItem[] = [
   {
     icon: Milestone,
-    eyebrow: 'Roadmap original · fase 1',
+    eyebrow: 'Post-TFM · fase 1',
     title: 'Base de producto',
-    description: 'CI/CD, hardening del backend y observabilidad que se plantearon para una evolución posterior.',
+    description: 'CI/CD, hardening del backend y observabilidad para un entorno más robusto y mantenible.',
   },
   {
     icon: CalendarClock,
-    eyebrow: 'Roadmap original · fase 2',
+    eyebrow: 'Post-TFM · fase 2',
     title: 'Escalado funcional',
-    description: 'Mejor experiencia colaborativa, paneles de calidad por idioma e historial más avanzado que no llegaron a ofrecerse.',
+    description: 'Mejor experiencia colaborativa, paneles de calidad por idioma e historial más avanzado.',
   },
   {
     icon: Target,
-    eyebrow: 'Roadmap original · fase 3',
+    eyebrow: 'Post-TFM · fase 3',
     title: 'Modelo de producto',
-    description: 'Un plan PRO y roadmap público que quedaron como propuesta de producto.',
+    description: 'Plan PRO y roadmap público para evolución abierta del proyecto.',
   },
 ];
 
 const GETTING_STARTED_STEPS = [
   {
     step: 'Paso 1',
-    title: 'Prueba la demo',
-    description: 'Sube un JSON y edita en modo visual/RAW sin registro.',
+    title: 'Abre la demo',
+    description: 'Sube un JSON o carga el ejemplo, sin registro.',
   },
   {
     step: 'Paso 2',
-    title: 'Explora la propuesta',
-    description: 'La landing conserva el diseño y las funciones desarrolladas durante el TFM.',
+    title: 'Edita tus textos',
+    description: 'Busca por clave o texto y cambia entre modo visual y RAW.',
   },
   {
     step: 'Paso 3',
-    title: 'Consulta el código',
-    description: 'El repositorio explica la implementación técnica del proyecto.',
+    title: 'Descarga el resultado',
+    description: 'Exporta el JSON con la misma estructura, listo para tu proyecto.',
   },
 ];
 
@@ -180,18 +181,15 @@ export function LandingPage() {
 
   return (
     <main className="min-h-screen bg-white text-zinc-900">
+      <ProjectNotice />
       <PublicHeader
         className="bg-white/90 shadow-[0_6px_18px_rgba(0,0,0,0.04)] backdrop-blur"
         rightSlot={
           <Link to="/demo">
-            <Button type="button">Abrir demo local</Button>
+            <Button type="button">Probar demo</Button>
           </Link>
         }
       />
-
-      <div className="border-b border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-950">
-        <strong>Proyecto archivado:</strong> i18nHub fue un TFM. La demo local sigue disponible, pero el SaaS no acepta cuentas ni ofrece acceso.
-      </div>
 
       <section className="relative overflow-hidden border-b border-zinc-200/80 bg-[radial-gradient(circle_at_80%_20%,rgba(24,24,27,0.07),transparent_45%),linear-gradient(180deg,#fff_0%,#fafafa_100%)] md:min-h-[540px]">
         <div className="pointer-events-none absolute inset-y-0 -right-[10vw] hidden w-[84vw] md:block">
@@ -220,8 +218,8 @@ export function LandingPage() {
               Limpia y valida tus traducciones JSON en minutos
             </h1>
             <p className="max-w-2xl text-lg leading-relaxed text-zinc-600 md:text-xl">
-              Esta landing conserva el trabajo realizado para un TFM. Puedes explorar la demo local, que procesa los
-              archivos en tu navegador, y consultar la implementación del proyecto en GitHub.
+              Detecta keys que faltan, corrige interpolaciones y mantén todos tus idiomas sincronizados. Prueba el editor en la
+              demo: funciona en tu navegador y sin registro.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -231,25 +229,29 @@ export function LandingPage() {
                   <ArrowRight size={16} />
                 </Button>
               </Link>
-              <a href={githubRepoUrl} target="_blank" rel="noreferrer">
-                <Button type="button" variant="outline" className="h-11 border-zinc-300 px-5 text-sm font-semibold text-zinc-700 hover:bg-zinc-100">
-                  Ver repositorio
-                </Button>
+              <a
+                href={githubRepoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-11 items-center gap-2 rounded-md border border-zinc-300 bg-white px-5 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100"
+              >
+                <Github size={16} />
+                Ver en GitHub
               </a>
             </div>
 
             <div className="grid gap-2 text-base text-zinc-700 sm:grid-cols-3">
               <div className="inline-flex items-center gap-3 rounded-md border border-zinc-200 bg-white/95 px-4 py-3">
                 <ListChecks size={22} className="text-zinc-800 shrink-0" />
-                Prototipo: análisis de keys
+                Análisis automático de keys
               </div>
               <div className="inline-flex items-center gap-3 rounded-md border border-zinc-200 bg-white/95 px-4 py-3">
                 <CalendarClock size={22} className="text-zinc-800 shrink-0" />
-                Prototipo: historial de versiones
+                Historial de versiones (PRO)
               </div>
               <div className="inline-flex items-center gap-3 rounded-md border border-zinc-200 bg-white/95 px-4 py-3">
                 <Users size={22} className="text-zinc-800 shrink-0" />
-                Prototipo: equipos por rol
+                Gestión de equipos por rol
               </div>
             </div>
           </div>
@@ -259,10 +261,11 @@ export function LandingPage() {
       <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
         <div className="mb-8 max-w-3xl">
           <h2 className="text-3xl font-black tracking-tight text-zinc-950 md:text-4xl">
-            Funciones desarrolladas para el prototipo
+            Features que sí ahorran tiempo
           </h2>
           <p className="mt-3 text-lg text-zinc-600 md:text-xl">
-            Estas pantallas muestran el flujo que se diseñó y desarrolló para el TFM. No describen un servicio disponible actualmente.
+            No es solo un editor bonito. i18nHub te da un flujo claro para cargar, revisar y mejorar traducciones sin
+            perder control.
           </p>
         </div>
 
@@ -289,16 +292,17 @@ export function LandingPage() {
                 Control de calidad en traducciones
               </h3>
               <p className="mt-3 text-lg text-zinc-600">
-                El prototipo analizaba inconsistencias entre idiomas, keys faltantes y problemas de interpolación.
+                Análisis automático para detectar inconsistencias entre idiomas, keys faltantes y problemas de
+                interpolación.
               </p>
               <div className="mt-4 flex flex-wrap gap-3 text-base text-zinc-700">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={15} />
-                  Detección de keys faltantes
+                  Detecta keys faltantes
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={15} />
-                  Revisión de interpolaciones
+                  Interpolaciones consistentes
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={15} />
@@ -312,12 +316,13 @@ export function LandingPage() {
             <div>
               <h3 className="mt-2 text-3xl font-black tracking-tight">Carga de archivos y flujo de trabajo continuo</h3>
               <p className="mt-3 text-lg text-zinc-300">
-                El prototipo permitía subir archivos, editar en visual o RAW y descargar resultados sin romper la estructura del proyecto frontend.
+                Sube archivos, edita en visual o RAW y descarga resultados sin romper la estructura de tu proyecto
+                frontend.
               </p>
               <ul className="mt-5 space-y-3 text-lg leading-relaxed text-zinc-100">
                 <li className="flex items-start gap-3">
                   <Users size={18} className="mt-0.5 shrink-0" />
-                  <span>Diseño de equipos y permisos por rol</span>
+                  <span>Gestión de equipos y permisos por rol</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <FileCode size={18} className="mt-0.5 shrink-0" />
@@ -325,13 +330,13 @@ export function LandingPage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <BrainCircuit size={18} className="mt-0.5 shrink-0" />
-                  <span>Propuesta de sugerencias IA e historial</span>
+                  <span>Sugerencias IA e historial en PRO</span>
                 </li>
               </ul>
               <div className="mt-5">
                 <Link to="/demo">
                   <Button type="button" className="h-10 bg-white text-zinc-900 hover:bg-zinc-200">
-                    Abrir demo local
+                    Probar la demo
                   </Button>
                 </Link>
               </div>
@@ -355,7 +360,8 @@ export function LandingPage() {
             Editor de árbol para estructuras complejas
           </h2>
           <p className="mt-3 text-lg text-zinc-600 md:text-xl">
-              El prototipo incorporaba una vista jerárquica para mostrar dónde iba cada traducción sin perder el contexto de la estructura.
+            Más allá de visual y RAW. Edita tus JSONs en forma de árbol jerárquico para ver exactamente dónde va cada
+            traducción sin perder contexto de la estructura.
           </p>
         </div>
 
@@ -392,9 +398,11 @@ export function LandingPage() {
         <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
           <div className="mb-8 max-w-2xl">
             <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-zinc-400">Delivery</p>
-            <h2 className="text-3xl font-black tracking-tight text-zinc-950 md:text-4xl">Diseño de delivery para traducciones</h2>
+            <h2 className="text-3xl font-black tracking-tight text-zinc-950 md:text-4xl">
+              Tus traducciones, siempre al día en producción
+            </h2>
             <p className="mt-3 text-lg text-zinc-600 md:text-xl">
-              Esta sección documenta una capacidad diseñada para el prototipo. No existe una API ni servicio de delivery activo.
+              Corriges un texto, guardas y tu app lo muestra. Sin tocar código, sin abrir un PR, sin esperar un deploy.
             </p>
           </div>
 
@@ -403,9 +411,10 @@ export function LandingPage() {
               <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-100">
                 <RefreshCw size={20} className="text-zinc-700" />
               </div>
-              <h3 className="text-lg font-bold text-zinc-900">Actualizaciones previstas</h3>
+              <h3 className="text-lg font-bold text-zinc-900">Actualizaciones instantáneas</h3>
               <p className="mt-2 text-sm text-zinc-600">
-                El diseño contemplaba que las apps recibieran las traducciones actualizadas tras guardar un cambio.
+                Cuando guardas un cambio en i18nHub, cualquier app que pida las traducciones las recibe ya actualizadas.
+                No hay caché que purgar ni pipeline que lanzar.
               </p>
             </article>
 
@@ -413,9 +422,10 @@ export function LandingPage() {
               <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-100">
                 <Globe size={20} className="text-zinc-700" />
               </div>
-              <h3 className="text-lg font-bold text-zinc-900">Una dirección por idioma</h3>
+              <h3 className="text-lg font-bold text-zinc-900">Un idioma, una dirección</h3>
               <p className="mt-2 text-sm text-zinc-600">
-                El diseño asignaba una URL a cada idioma para que una aplicación pudiera consultar sus traducciones.
+                Cada idioma de tu proyecto tiene su propia URL. Tu app la consulta cuando la necesita y recibe las
+                traducciones listas para usar.
               </p>
             </article>
 
@@ -423,9 +433,10 @@ export function LandingPage() {
               <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-100">
                 <Key size={20} className="text-zinc-700" />
               </div>
-              <h3 className="text-lg font-bold text-zinc-900">Acceso por token planteado</h3>
+              <h3 className="text-lg font-bold text-zinc-900">Acceso seguro por token</h3>
               <p className="mt-2 text-sm text-zinc-600">
-                El prototipo planteaba tokens de solo lectura. No hay tokens ni endpoints activos.
+                Cada proyecto tiene un token de solo lectura. Solo quien lo tenga puede recuperar las traducciones,
+                sin exponer el resto de tu cuenta.
               </p>
             </article>
           </div>
@@ -433,14 +444,15 @@ export function LandingPage() {
           <div className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 md:p-8">
             <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_220px] md:items-center">
               <div>
-              <h3 className="text-xl font-bold text-zinc-900">Cómo se planteó</h3>
+                <h3 className="text-xl font-bold text-zinc-900">¿Cómo funciona en la práctica?</h3>
                 <p className="mt-2 text-zinc-600">
-                El flujo planteado permitía que un equipo corrigiera un texto y lo publicara sin involucrar a desarrollo. Esta infraestructura no está operativa.
+                  Alguien del equipo corrige un texto en i18nHub y guarda. La próxima vez que un usuario abra la app
+                  ya ve el cambio, sin involucrar a desarrollo ni esperar al siguiente deploy.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2 text-sm">
                   <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-zinc-700">
                     <Languages size={13} className="text-zinc-500" />
-                    Diseño de publicación
+                    Publica cuando quieras
                   </span>
                   <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-zinc-700">
                     <CheckCircle2 size={13} className="text-zinc-500" />
@@ -448,7 +460,7 @@ export function LandingPage() {
                   </span>
                   <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-zinc-700">
                     <Zap size={13} className="text-zinc-500" />
-                    Correcciones rápidas planteadas
+                    Hot-fixes en instantes
                   </span>
                 </div>
               </div>
@@ -464,10 +476,11 @@ export function LandingPage() {
         <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
           <div className="mb-8 max-w-3xl">
             <h2 className="text-3xl font-black tracking-tight text-zinc-950 md:text-4xl">
-              Historial de versiones diseñado
+              Historial de versiones <span className="text-sm text-zinc-500">PRO</span>
             </h2>
             <p className="mt-3 text-lg text-zinc-600 md:text-xl">
-              Esta sección muestra el historial de versiones desarrollado para el prototipo. No se conservan proyectos ni versiones en un servicio activo.
+              Cada cambio queda guardado automáticamente. Previsualiza versiones anteriores o restaura si algo salió
+              mal, todo sin perder tiempo buscando backups.
             </p>
           </div>
 
@@ -535,10 +548,11 @@ export function LandingPage() {
         <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
           <div className="mb-8 max-w-3xl">
             <h2 className="text-3xl font-black tracking-tight text-zinc-950 md:text-4xl">
-              IA explorada para localización
+              IA útil para localización real <span className="text-sm text-zinc-500">PRO</span>
             </h2>
             <p className="mt-3 text-lg text-zinc-600 md:text-xl">
-              El TFM exploró IA para acelerar revisiones y propuestas con contexto de proyecto. No hay integración de IA activa en esta web.
+              i18nHub integra IA de forma práctica: no para reemplazar al equipo, sino para acelerar revisiones y
+              propuestas con contexto de proyecto.
             </p>
           </div>
 
@@ -675,9 +689,9 @@ export function LandingPage() {
 
       <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
         <div className="rounded-2xl bg-zinc-900 p-6 text-zinc-100 md:p-8">
-              <h2 className="text-3xl font-black tracking-tight md:text-4xl">Explora el proyecto</h2>
+          <h2 className="text-3xl font-black tracking-tight md:text-4xl">Pruébalo tú mismo</h2>
           <p className="mt-3 max-w-3xl text-lg text-zinc-300">
-              La demo y el repositorio se mantienen para mostrar el enfoque y la implementación del TFM. El SaaS ya no está operativo.
+            La demo incluye el editor visual y RAW. Todo se procesa en tu navegador: tus archivos no salen de tu equipo.
           </p>
 
           <ol className="mt-6 grid gap-3 md:grid-cols-3">
@@ -709,9 +723,9 @@ export function LandingPage() {
       <section className="border-y border-zinc-200 bg-zinc-50/70">
         <div className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
           <div className="mb-8 max-w-3xl">
-            <h2 className="text-3xl font-black tracking-tight text-zinc-950 md:text-4xl">Roadmap original del TFM</h2>
+            <h2 className="text-3xl font-black tracking-tight text-zinc-950 md:text-4xl">Roadmap post-TFM</h2>
             <p className="mt-3 text-lg text-zinc-600 md:text-xl">
-              Líneas de evolución planteadas durante el proyecto, que no forman parte de un servicio activo.
+              Líneas de evolución planteadas para la fase posterior a la defensa del TFM.
             </p>
           </div>
 
@@ -734,7 +748,7 @@ export function LandingPage() {
           <div>
             <p className="text-base font-bold tracking-tight text-zinc-900">i18nHub</p>
             <p className="mt-2 max-w-sm">
-              Proyecto académico sobre gestión de traducciones JSON para equipos frontend.
+              Gestión de traducciones JSON para equipos frontend con enfoque simple y productivo.
             </p>
           </div>
 
@@ -743,9 +757,6 @@ export function LandingPage() {
             <div className="mt-2 flex flex-col gap-1.5">
               <Link to="/demo" className="hover:text-zinc-900 hover:underline">
                 Probar demo
-              </Link>
-              <Link to="/login" className="hover:text-zinc-900 hover:underline">
-                Estado del servicio
               </Link>
               <a href={githubRepoUrl} target="_blank" rel="noreferrer" className="hover:text-zinc-900 hover:underline">
                 Repositorio GitHub

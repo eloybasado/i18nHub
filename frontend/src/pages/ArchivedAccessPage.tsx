@@ -17,26 +17,25 @@ export function ArchivedAccessPage({ action }: Props) {
         <div className="mt-8 flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-800">
           <Archive size={24} aria-hidden="true" />
         </div>
-        <p className="mt-5 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">Proyecto archivado</p>
+        <p className="mt-5 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">Trabajo Fin de Máster</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight text-zinc-950">{title}</h1>
         <p className="mt-4 leading-relaxed text-zinc-600">
-          i18nHub fue un proyecto académico de fin de máster. El SaaS ya no está operativo, por lo que no acepta
-          nuevas cuentas ni permite iniciar sesión.
+          i18nHub fue mi Trabajo Fin de Máster y el servicio ya no está en marcha, así que no se pueden crear cuentas ni
+          iniciar sesión.
         </p>
         <p className="mt-3 leading-relaxed text-zinc-600">
-          La landing y la demo local se mantienen como muestra del proyecto. No introduzcas datos personales ni
-          credenciales en esta página.
+          Si quieres ver cómo funcionaba el editor, la demo sigue abierta y no necesita registro.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link to="/">
             <Button type="button">
               <ArrowLeft size={16} />
-              Volver al proyecto
+              Volver al inicio
             </Button>
           </Link>
           <Link to="/demo">
             <Button type="button" variant="outline">
-              Abrir demo local
+              Probar la demo
             </Button>
           </Link>
         </div>
